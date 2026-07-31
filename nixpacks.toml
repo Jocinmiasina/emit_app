@@ -1,5 +1,8 @@
 [providers]
 providers = ["php"]
 
-[php]
-exts = ["pdo", "pdo_mysql", "mysqli"]
+[variables]
+NIXPACKS_PHP_EXTENSIONS = "pdo,pdo_mysql,mysqli"
+
+[phases.setup]
+nixPkgs = ["...", "php81Extensions.pdo_mysql", "php81Extensions.mysqli"]
