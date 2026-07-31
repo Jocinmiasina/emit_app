@@ -1,0 +1,5 @@
+[providers]
+providers = ["php"]
+
+[php]
+exts = ["pdo", "pdo_mysql", "mysqli"]
