@@ -1,12 +1,18 @@
 FROM php:8.2-apache
 
-# Cia no mametraka tsara ny extension MySQL
+# Install PDO MySQL extensions
 RUN docker-php-ext-install pdo pdo_mysql mysqli
 
-# Kopihina ao amin'ny serviera ny rakitra rehetra
-COPY . /var/www/html/
-
-# Ampandehanina ny mod_rewrite an'ny Apache
+# Enable Apache mod_rewrite
 RUN a2enmod rewrite
 
+# Copy project files
+COPY . /var/www/html/
+
+# Ensure correct permissions
+RUN chown -R www-data:www-data /var/www/html
+
 EXPOSE 80
+
+# Start Apache in foreground
+CMD ["apache2-foreground"]
