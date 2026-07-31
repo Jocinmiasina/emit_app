@@ -1,18 +1,14 @@
-FROM php:8.2-apache
+FROM php:8.2-cli
 
 # Install PDO MySQL extensions
 RUN docker-php-ext-install pdo pdo_mysql mysqli
 
-# Enable Apache mod_rewrite
-RUN a2enmod rewrite
-
 # Copy project files
 COPY . /var/www/html/
 
-# Ensure correct permissions
-RUN chown -R www-data:www-data /var/www/html
+WORKDIR /var/www/html
 
-EXPOSE 80
+EXPOSE 8080
 
-# Start Apache in foreground
-CMD ["apache2-foreground"]
+# Start PHP built-in server on port 8080
+CMD ["php", "-S", "0.0.0.0:8080", "-t", "/var/www/html"]
