@@ -350,7 +350,7 @@ $parcoursList = $pdo->query("SELECT * FROM parcours")->fetchAll();
                 <input type="hidden" name="action_login" value="1">
                 <div class="form-group">
                     <label>Nom d'utilisateur</label>
-                    <input type="text" name="username" placeholder="Ohatra: EMIT_Fort-Dauphin@2025.com" required autofocus>
+                    <input type="text" name="username" placeholder="Utilisateur..." required autofocus>
                 </div>
                 
                 <div class="form-group">
